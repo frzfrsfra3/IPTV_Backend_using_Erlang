@@ -1,0 +1,25 @@
+{application, realbackend, [
+    {description, "IPTV backend (Erlang port of Node.js realbackend)"},
+    {vsn, "1.0.0"},
+    {registered, []},
+    {mod, {realbackend_app, []}},
+    {applications, [
+        kernel,
+        stdlib,
+        crypto,
+        public_key,
+        ssl,
+        inets,
+        ranch,
+        cowlib,
+        cowboy,
+        jsx,
+        mysql,
+        jose,
+        bcrypt
+    ]},
+    {env, []},
+    {modules, []},
+    {licenses, ["MIT"]},
+    {links, []}
+]}.
