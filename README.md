@@ -28,14 +28,15 @@ Erlang/OTP port of the Node.js `realbackend` IPTV API. Same routes, same MySQL s
 mysql -u root -p < sql/schema.sql
 ```
 
-Database name: **`iptv_erlang`** (not shared with Symfony/Node).
+Database name: **`iptv_erlang`**.
 
-2. Seed demo data (default **5000** TV users, Erlang-branded):
+2. Seed demo data (Erlang seeder, default **5000** TV users):
 
 ```bash
-php scripts/seed.php --count=5000
+rebar3 compile
+escript scripts/seed.escript --count=5000
 # optional wipe first:
-php scripts/seed.php --fresh --count=5000
+escript scripts/seed.escript --fresh --count=5000
 ```
 
 Login after seed:

@@ -1,5 +1,5 @@
 -- Erlang admin (password: password)
--- Prefer: php scripts/seed.php --count=5000
+-- Prefer: escript scripts/seed.escript --count=5000
 USE iptv_erlang;
 
 INSERT INTO users (name, last_name, email, password)
