@@ -1,4 +1,10 @@
--- Schema compatible with the Node.js realbackend migrations
+-- Erlang backend schema (database: iptv_erlang)
+
+CREATE DATABASE IF NOT EXISTS iptv_erlang
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE iptv_erlang;
 
 CREATE TABLE IF NOT EXISTS users (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,

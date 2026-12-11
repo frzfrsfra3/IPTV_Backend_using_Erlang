@@ -22,15 +22,29 @@ Erlang/OTP port of the Node.js `realbackend` IPTV API. Same routes, same MySQL s
 
 ## Setup
 
-1. Create / reuse the database:
+1. Create the **Erlang-only** database and schema:
 
 ```bash
-mysql -u root -p iptv < sql/schema.sql
+mysql -u root -p < sql/schema.sql
 ```
 
-2. Edit `config/sys.config` (`port`, `jwt_secret`, `mysql`, HLS paths).
+Database name: **`iptv_erlang`** (not shared with Symfony/Node).
 
-3. Install the small Node helper (bcryptjs) and run:
+2. Seed demo data (default **5000** TV users, Erlang-branded):
+
+```bash
+php scripts/seed.php --count=5000
+# optional wipe first:
+php scripts/seed.php --fresh --count=5000
+```
+
+Login after seed:
+- Admin: `erlang-admin@iptv.local` / `password`
+- TV sample: `erlang_user_0001` / `password`
+
+3. Edit `config/sys.config` (`port`, `jwt_secret`, `mysql`, HLS paths).
+
+4. Install the small Node helper (bcryptjs) and run:
 
 ```bash
 npm install

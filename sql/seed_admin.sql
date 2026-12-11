@@ -1,10 +1,12 @@
--- Example admin user (password: password)
--- bcrypt hash for "password" ($2a$10$...)
+-- Erlang admin (password: password)
+-- Prefer: php scripts/seed.php --count=5000
+USE iptv_erlang;
+
 INSERT INTO users (name, last_name, email, password)
 VALUES (
+  'Erlang',
   'Admin',
-  'User',
-  'admin@example.com',
-  '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy'
+  'erlang-admin@iptv.local',
+  '$2y$10$R/eiaD2fn.pQ/7SRn7UoBe/4FqA9TYc9AFoJrPJzE0PpH4WK.ZgNe'
 )
 ON DUPLICATE KEY UPDATE email = email;

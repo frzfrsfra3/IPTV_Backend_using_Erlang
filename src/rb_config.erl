@@ -47,5 +47,5 @@ mysql_opts() ->
         {port, proplists:get_value(port, Opts, 3306)},
         {user, proplists:get_value(user, Opts, "root")},
         {password, proplists:get_value(password, Opts, "")},
-        {database, proplists:get_value(database, Opts, "iptv")}
+        {database, proplists:get_value(database, Opts, "iptv_erlang")}
     ].
