@@ -15,8 +15,7 @@
         cowboy,
         jsx,
         mysql,
-        jose,
-        bcrypt
+        jose
     ]},
     {env, []},
     {modules, []},

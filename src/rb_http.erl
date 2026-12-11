@@ -41,7 +41,9 @@ start() ->
     {ok, _} = cowboy:start_clear(realbackend_http,
         [{port, Port}],
         #{env => #{dispatch => Dispatch},
-          middlewares => [cowboy_router, cowboy_handler]}),
+          middlewares => [cowboy_router, cowboy_handler],
+          metrics_callback => fun rb_access_log:metrics_callback/1,
+          stream_handlers => [cowboy_metrics_h, cowboy_stream_h]}),
     logger:info("Backend running on port ~p", [Port]),
     ok.
 

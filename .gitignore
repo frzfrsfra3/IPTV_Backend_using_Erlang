@@ -13,6 +13,7 @@ erl_crash.dump
 .rebar
 _build
 _checkouts
+node_modules
 docs
 .idea
 *.iml

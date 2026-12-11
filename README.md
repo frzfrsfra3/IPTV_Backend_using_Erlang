@@ -9,13 +9,14 @@ Erlang/OTP port of the Node.js `realbackend` IPTV API. Same routes, same MySQL s
 | HTTP | Express | Cowboy |
 | JSON | express.json | jsx |
 | DB | knex + mysql2 | mysql-otp |
-| Auth | jsonwebtoken + bcryptjs | jose + bcrypt |
+| Auth | jsonwebtoken + bcryptjs | jose + bcryptjs (via Node) |
 | FFmpeg | child_process | open_port |
 | Realtime | Socket.IO | Cowboy WebSocket (`/ws`) |
 
 ## Requirements
 
 - Erlang/OTP 26+ and [rebar3](https://rebar3.org/)
+- Node.js on `PATH` (for `bcryptjs` password hashing, same as the Node app)
 - MySQL (same DB as the Node app is fine)
 - FFmpeg on `PATH` or set `ffmpeg_binary` in `config/sys.config`
 
@@ -29,9 +30,10 @@ mysql -u root -p iptv < sql/schema.sql
 
 2. Edit `config/sys.config` (`port`, `jwt_secret`, `mysql`, HLS paths).
 
-3. Fetch deps and run:
+3. Install the small Node helper (bcryptjs) and run:
 
 ```bash
+npm install
 rebar3 compile
 rebar3 shell
 ```
@@ -117,3 +119,21 @@ src/
 config/sys.config          runtime config
 sql/schema.sql             MySQL schema
 ```
+
+## Websites & companies using Erlang
+
+Erlang (and Elixir on the same BEAM VM) powers large real-time and telecom systems worldwide:
+
+| Company / product | How Erlang is used |
+|-------------------|--------------------|
+| **WhatsApp** | Messaging servers at massive scale |
+| **Discord** | Elixir on the Erlang VM for WebSockets and real-time chat |
+| **Klarna** | Core payment / backend systems |
+| **bet365** | High-concurrency live betting platform |
+| **Ericsson** | Original creator — telecom infrastructure |
+| **RabbitMQ** | Message broker written in Erlang |
+| **CouchDB** | Document database |
+| **Cisco / Nintendo / BBC** | Messaging / notifications (often via ejabberd) |
+| **GoDaddy** | Parts of cloud / platform infrastructure |
+
+Erlang is strongest for messaging, payments, and telecom — concurrency and fault-tolerance — more than typical content websites.

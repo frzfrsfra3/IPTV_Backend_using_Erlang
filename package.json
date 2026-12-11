@@ -1,0 +1,8 @@
+{
+  "name": "realbackend-erlang",
+  "private": true,
+  "description": "Node helpers for the Erlang backend (bcryptjs parity with E:\\newiptv\\realbackend)",
+  "dependencies": {
+    "bcryptjs": "^3.0.3"
+  }
+}

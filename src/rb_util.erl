@@ -105,24 +105,64 @@ row_to_map(Columns, Row) when is_list(Columns), is_tuple(Row) ->
 rows_to_maps(Columns, Rows) ->
     [row_to_map(Columns, R) || R <- Rows].
 
+%% Same bcryptjs hashes as the Node realbackend (works on Windows; no NIF).
 hash_password(Password) ->
-    {ok, Salt} = bcrypt:gen_salt(10),
-    {ok, Hash} = bcrypt:hashpw(to_bin(Password), Salt),
-    case Hash of
-        B when is_binary(B) -> B;
-        L when is_list(L) -> list_to_binary(L)
+    case bcrypt_cli(["hash", b64(to_bin(Password)), "10"]) of
+        {ok, Hash} when Hash =/= <<>> -> Hash;
+        {ok, _} -> error(bcrypt_empty_hash);
+        {error, Reason} -> error({bcrypt_hash_failed, Reason})
     end.
 
 check_password(Password, Hash0) ->
-    Hash = case Hash0 of
-        B when is_binary(B) -> binary_to_list(B);
-        L when is_list(L) -> L
-    end,
-    case bcrypt:checkpw(to_bin(Password), Hash) of
-        true -> true;
-        false -> false;
-        {error, _} -> false
+    case bcrypt_cli(["check", b64(to_bin(Password)), b64(to_bin(Hash0))]) of
+        {ok, <<"true">>} -> true;
+        _ -> false
     end.
+
+b64(Bin) when is_binary(Bin) ->
+    base64:encode(Bin);
+b64(List) when is_list(List) ->
+    base64:encode(list_to_binary(List)).
+
+bcrypt_cli(Args) ->
+    Node = case os:find_executable("node") of
+        false -> error(node_not_found);
+        Path -> Path
+    end,
+    Script = bcrypt_script(),
+    Port = open_port({spawn_executable, Node}, [
+        {args, [Script | Args]},
+        binary,
+        exit_status,
+        stderr_to_stdout,
+        hide
+    ]),
+    collect_port(Port, <<>>).
+
+bcrypt_script() ->
+    case code:priv_dir(realbackend) of
+        {error, _} ->
+            filename:join([filename:dirname(code:which(?MODULE)), "..", "priv", "bcrypt_cli.js"]);
+        Dir ->
+            filename:join(Dir, "bcrypt_cli.js")
+    end.
+
+collect_port(Port, Acc) ->
+    receive
+        {Port, {data, Data}} ->
+            collect_port(Port, <<Acc/binary, Data/binary>>);
+        {Port, {exit_status, 0}} ->
+            {ok, trim_bin(Acc)};
+        {Port, {exit_status, Code}} ->
+            {error, {exit, Code, trim_bin(Acc)}}
+    after 30000 ->
+        catch port_close(Port),
+        {error, timeout}
+    end.
+
+trim_bin(Bin) ->
+    S = binary_to_list(Bin),
+    list_to_binary(string:trim(S)).
 
 compute_activate_status_exp(<<"new">>, _) -> <<"new">>;
 compute_activate_status_exp("new", _) -> <<"new">>;
